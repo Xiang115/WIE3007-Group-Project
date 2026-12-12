@@ -1,5 +1,24 @@
 # WIE3007-Group-Project
 
+## Environment and run order
+
+Use one Python environment for every notebook, and select it as the Jupyter kernel. The versions in `requirements.txt` apply to all notebooks; in particular, scikit-learn must be `>=1.6,<1.8`.
+
+Notebooks 04d and 05 were last run with Python 3.13.3, scikit-learn 1.7.2, pandas 3.1.2, NumPy 2.5.5 and Matplotlib 3.11.2 in the project `.venv`. An earlier run of 04d with scikit-learn 1.5.1 gave the same displayed results. Exported CSV values can differ in the last floating-point digit between pandas versions.
+
+`llama-cpp-python` is used only by notebook 03. To re-run notebooks 04a-06 from the committed `data/train.csv` and `data/test.csv`, you can install the other packages in `requirements.txt` and skip `llama-cpp-python`.
+
+Run the notebooks in this order:
+
+| Step | Notebook | Reads | Writes |
+|---|---|---|---|
+| 1 | [01_data_generation.ipynb](notebooks/01_data_generation.ipynb) | none | Synthetic loan dataset (the committed copy is `data/financial_loan_dataset_v2.csv`) |
+| 2 | [02_eda.ipynb](notebooks/02_eda.ipynb) | `data/financial_loan_dataset_v2.csv` | `results/eda_*` |
+| 3 | [03_feature_engineering.ipynb](notebooks/03_feature_engineering.ipynb) | `data/financial_loan_dataset_v2.csv` | `data/loan_features.csv`, `data/train.csv`, `data/test.csv` |
+| 4 | 04a-04f model notebooks, in any order | `data/train.csv`, `data/test.csv` | One `results/*_metrics.csv` per model family |
+| 5 | [05_evaluation.ipynb](notebooks/05_evaluation.ipynb) | The six `results/*_metrics.csv` files, `data/test.csv` | `results/evaluation_*` |
+| 6 | [06_interpretation.ipynb](notebooks/06_interpretation.ipynb) | Metrics, feature-importance and coefficient CSVs from the 04 notebooks | Nothing; results are shown in the notebook |
+
 ## Run feature engineering and logistic regression
 
 Install the notebook dependencies in the same Python environment you select as the Jupyter kernel. Use `python -m pip install -r requirements.txt`. On Windows, you can request the prebuilt CPU wheel with:
