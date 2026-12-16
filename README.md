@@ -1,5 +1,11 @@
 # WIE3007-Group-Project
 
+## Combined notebook
+
+[notebooks/WIE3007_Group_Project.ipynb](notebooks/WIE3007_Group_Project.ipynb) runs the whole project in one notebook: dataset simulation, EDA, Qwen3.5 feature engineering, the six models, cross-model evaluation and interpretation. It keeps the saved outputs of notebooks 01–06 and lists the owner of each part.
+
+Open it from the `notebooks/` folder. Part 3 needs `llama-cpp-python` and the Qwen3.5 checkpoint; skip it if you don't have them, because Parts 4–6 read the committed `data/train.csv` and `data/test.csv`. Compared with the separate notebooks, Part 1 saves its files to `data/`, and the logistic regression and random forest sections also export the two tables that notebook 06 reads: `results/logistic_regression_coefficients.csv` and `results/random_forest_feature_importance.csv`. Part 1 also writes `data/hidden_ground_truth.csv`, which is not committed.
+
 ## Environment and run order
 
 Use one Python environment for every notebook, and select it as the Jupyter kernel. The versions in `requirements.txt` apply to all notebooks; in particular, scikit-learn must be `>=1.6,<1.8`.
